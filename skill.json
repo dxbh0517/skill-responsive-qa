@@ -1,0 +1,11 @@
+{
+  "name": "responsive-qa",
+  "title": "Responsive QA",
+  "tagline": "Measure a UI change at phone, tablet and desktop widths and in WebKit before calling it fixed.",
+  "category": "qa",
+  "version": "1.0.0",
+  "harnesses": ["claude-code", "codex", "cursor", "t3-code"],
+  "requires": ["node>=20", "playwright (optional, for run.mjs and WebKit)"],
+  "works_with": ["design-pass", "feature-audit"],
+  "triggers": ["check it on mobile", "it's overflowing", "cut off on mobile", "still broken on Safari", "responsive QA"]
+}

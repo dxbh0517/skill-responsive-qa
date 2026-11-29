@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>overflow fixture</title>
+<style>
+  body { margin: 0; font: 16px/1.4 sans-serif; }
+  #bar { position: fixed; top: 10px; left: 0; right: 0; height: 40px; background: #333; color: #fff; z-index: 1; }
+  #bar { top: 0; transform: translateY(10px); }
+  main { padding: 60px 16px 16px; }
+  #wide { width: 1000px; height: 40px; background: tomato; }
+  #cut { width: 120px; white-space: nowrap; overflow: hidden; }
+  #scroller { overflow-x: hidden; height: 60px; }
+  #tall { position: fixed; top: 0; left: 0; width: 100%; height: 2000px; background: rgba(0,0,0,.1); }
+  #tiny { width: 20px; height: 20px; padding: 0; }
+  .filler { height: 1500px; }
+</style></head>
+<body>
+  <div id="bar">bar</div>
+  <main>
+    <div id="wide">wide</div>
+    <p id="cut">This sentence is far too long for its narrow box</p>
+    <div id="scroller">line<br>line<br>line<br>line<br>line<br>line</div>
+    <button id="tiny">x</button>
+    <div class="filler"></div>
+  </main>
+  <div id="tall" role="dialog" aria-label="tall">tall dialog</div>
+</body></html>
