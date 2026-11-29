@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "The pricing table is overflowing on my phone, can you fix it and make sure it's actually fixed?",
+    "The modal is cut off at the bottom on mobile, I can't reach the submit button",
+    "Check the new checkout page on mobile, tablet and desktop before we merge",
+    "The header doesn't extend to the top on iPhone, there's a gap above it",
+    "The blur behind the nav is still showing as a grey gradient on Safari",
+    "I just changed the card grid CSS, make sure nothing breaks at different screen sizes",
+    "Long product titles are not fully visible in the sidebar, they get chopped",
+    "The sticky footer is covering the last item in the list on small screens",
+    "Run responsive QA on /settings and /billing",
+    "Is the landing page broken on mobile? Take screenshots at each width"
+  ],
+  "should_not_trigger": [
+    "Make this landing page look less generic and more premium",
+    "Go through every feature of the app and tell me what's broken",
+    "Run a Lighthouse audit and improve our Core Web Vitals",
+    "Write unit tests for the cart reducer",
+    "Review this pull request for correctness bugs",
+    "The iOS app crashes on launch in the simulator, find out why",
+    "Add a dark mode toggle to the settings page",
+    "Our API returns 500 on /orders, debug it",
+    "Design a new onboarding flow for the mobile app",
+    "Animate the dropdown so it feels smoother"
+  ]
+}
