@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: "22"
       - run: python3 tools/check_skill.py
-      - run: node --test tests/
+      - run: node --test tests/*.test.mjs
 
   # Optional: real Chromium against static fixtures with known overflow.
   e2e:

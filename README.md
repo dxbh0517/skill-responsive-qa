@@ -63,7 +63,7 @@ The skill loads only the URLs you give it, in a local headless browser. Screensh
 
 ```sh
 python3 tools/check_skill.py   # repo layout validator
-node --test tests/             # unit tests; the e2e test skips unless playwright is installed
+node --test tests/*.test.mjs             # unit tests; the e2e test skips unless playwright is installed
 ```
 
 ## License
