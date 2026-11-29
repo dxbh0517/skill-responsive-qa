@@ -17,6 +17,14 @@
     deepest: (items, contains) => items.filter((a) => !items.some((b) => b !== a && contains(a, b))),
     // An ancestor with this overflow-x hides or scrolls what sticks out.
     containsX: (overflowX) => /^(auto|scroll|hidden|clip)$/.test(overflowX),
+    // Hidden/scrolled away by an ancestor? Fixed elements are placed against the
+    // viewport, so an ancestor's overflow does not contain them.
+    isContained: (position, ancestorOverflowXs) =>
+      position !== "fixed" && ancestorOverflowXs.some((o) => /^(auto|scroll|hidden|clip)$/.test(o)),
+    // Box fits but its content spills out (wide <pre>, wide table in a plain block).
+    // Scroll containers are excluded: their overflow is reachable by scrolling.
+    contentOverflows: (st, scrollWidth, clientWidth) =>
+      st.overflowX === "visible" && !/^inline$/.test(st.display) && scrollWidth > clientWidth + 2,
     pageOverflows: (docW, vw) => docW > vw + 1,
     // Leaf text or a cropped image cut off by overflow hidden/clip, per axis.
     // Note: CSS turns `visible` into `auto` when the other axis is hidden, so a
@@ -89,9 +97,12 @@
 
   // Horizontal overflow and its culprits (deepest elements past the edge, not inside a scroller).
   const docW = document.documentElement.scrollWidth;
-  const culprits = rules.deepest(all.filter((el) => rules.pastEdge(rect(el), vw)), contains);
-  const loose = culprits.filter((el) => !ancestors(el).some((p) => rules.containsX(cs(p).overflowX)));
-  const offscreen = loose.slice(0, MAX).map((el) => {
+  const isLoose = (el) => !rules.isContained(cs(el).position, ancestors(el).map((p) => cs(p).overflowX));
+  const past = all.filter((el) => rules.pastEdge(rect(el), vw));
+  const spill = all.filter((el) => rules.contentOverflows(cs(el), el.scrollWidth, el.clientWidth));
+  const culprits = rules.deepest(Array.from(new Set([...past, ...spill])), contains);
+  const loose = culprits.filter(isLoose);
+  const offscreen = rules.deepest(past, contains).filter(isLoose).slice(0, MAX).map((el) => {
     const r = rect(el);
     return { el: describe(el), left: Math.round(r.left), right: Math.round(r.right) };
   });

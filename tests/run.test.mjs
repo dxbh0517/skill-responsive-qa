@@ -16,6 +16,9 @@ test("parseArgs", () => {
   assert.equal(o.out, "o");
   assert.equal(o.wait, 50);
   assert.throws(() => run.parseArgs(["--nope"]), /unknown option/);
+  assert.throws(() => run.parseArgs(["not a url"]), /invalid url: not a url/);
+  assert.throws(() => run.parseArgs(["ftp://x/a"]), /invalid url/);
+  assert.deepEqual(run.parseArgs(["file:///tmp/a.html", "https://x/"]).urls, ["file:///tmp/a.html", "https://x/"]);
   assert.throws(() => run.parseArgs(["--out"]), /needs a value/);
   assert.throws(() => run.parseArgs(["--wait", "x"]), /--wait/);
 });
@@ -95,4 +98,16 @@ test("firstLine skips bare error prefixes", () => {
   assert.equal(run.firstLine("browserType.launch: \n\u2554\u2550\u2550\u2557\n\u2551 Host deps missing \u2551"), "Host deps missing");
   assert.equal(run.firstLine("timeout 30000ms exceeded\nlog"), "timeout 30000ms exceeded");
   assert.equal(run.firstLine(""), "unknown error");
+});
+
+test("main: invalid url is a setup error (exit 2)", async () => {
+  const errs = [];
+  const orig = console.error;
+  console.error = (m) => errs.push(String(m));
+  try {
+    assert.equal(await run.main(["nope"]), 2);
+  } finally {
+    console.error = orig;
+  }
+  assert.match(errs.join("\n"), /invalid url: nope/);
 });

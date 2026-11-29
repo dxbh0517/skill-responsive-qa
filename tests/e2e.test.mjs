@@ -12,6 +12,8 @@ import { loadPlaywright } from "../skills/responsive-qa/scripts/run.mjs";
 
 const SCRIPT = fileURLToPath(new URL("../skills/responsive-qa/scripts/run.mjs", import.meta.url));
 const FIXTURE = new URL("./fixtures/overflow.html", import.meta.url).href;
+const FIXED = new URL("./fixtures/fixed-hidden.html", import.meta.url).href;
+const PRE = new URL("./fixtures/pre.html", import.meta.url).href;
 const CLEAN = new URL("./fixtures/clean.html", import.meta.url).href;
 
 test("e2e: fixture with known overflow fails at phone width", async (t) => {
@@ -21,7 +23,7 @@ test("e2e: fixture with known overflow fails at phone width", async (t) => {
     return t.skip("playwright not installed");
   }
   const out = mkdtempSync(join(tmpdir(), "rqa-e2e-"));
-  const r = spawnSync(process.execPath, [SCRIPT, FIXTURE, CLEAN, "--out", out, "--wait", "0"], { encoding: "utf8" });
+  const r = spawnSync(process.execPath, [SCRIPT, FIXTURE, FIXED, PRE, CLEAN, "--out", out, "--wait", "0"], { encoding: "utf8" });
   if (/could not launch/.test(r.stderr) && !/pass|FAIL/.test(r.stdout)) {
     assert.ok(!required, r.stderr);
     return t.skip("chromium not installed");
@@ -39,5 +41,10 @@ test("e2e: fixture with known overflow fails at phone width", async (t) => {
   assert.ok(!phone.clipped.some((c) => c.el.includes("#scroller")), "vertical scroller is not clipped");
   assert.equal(row(FIXTURE, 1440).overflowX, null, "no overflow at desktop");
   for (const w of [390, 768, 1440]) assert.equal(row(CLEAN, w).pass, true, `clean page passes at ${w}`);
+  const fixed = row(FIXED, 390);
+  assert.ok(fixed.offscreen.some((o) => o.el.includes("div#stray")), JSON.stringify(fixed));
+  const pre = row(PRE, 390);
+  assert.ok(pre.overflowX, "pre page overflows");
+  assert.deepEqual(pre.overflowX.culprits.map((c) => c.split(" ")[0]), ["pre#code"], JSON.stringify(pre.overflowX));
   assert.match(readFileSync(join(out, "report.md"), "utf8"), /\| FAIL \|/);
 });

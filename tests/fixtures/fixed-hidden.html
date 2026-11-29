@@ -1,0 +1,9 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fixed in hidden wrapper</title>
+<style>
+  body { margin: 0; }
+  #wrap { overflow-x: hidden; }
+  #stray { position: fixed; top: 100px; left: -100px; width: 200px; height: 40px; background: tomato; }
+</style></head>
+<body><div id="wrap"><p>content</p><div id="stray">stray</div></div></body></html>

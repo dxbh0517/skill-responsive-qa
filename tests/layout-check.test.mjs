@@ -111,3 +111,18 @@ test("passes ignores advisory small targets", () => {
   assert.ok(!R.passes({ ...clean, clipped: [{}] }));
   assert.ok(!R.passes({ ...clean, overflowX: { docWidth: 600 } }));
 });
+
+test("isContained: fixed elements escape ancestor overflow", () => {
+  assert.ok(R.isContained("static", ["visible", "hidden"]));
+  assert.ok(R.isContained("absolute", ["auto"]));
+  assert.ok(!R.isContained("fixed", ["hidden"]));
+  assert.ok(!R.isContained("static", ["visible"]));
+});
+
+test("contentOverflows: spilling content in a non-scrolling block", () => {
+  assert.ok(R.contentOverflows(style(), 900, 390));
+  assert.ok(!R.contentOverflows(style(), 391, 390));
+  assert.ok(!R.contentOverflows(style({ overflowX: "auto" }), 900, 390));
+  assert.ok(!R.contentOverflows(style({ overflowX: "hidden" }), 900, 390));
+  assert.ok(!R.contentOverflows(style({ display: "inline" }), 900, 390));
+});

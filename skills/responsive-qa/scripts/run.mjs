@@ -45,7 +45,16 @@ export function parseArgs(argv) {
         if (!Number.isFinite(opts.wait) || opts.wait < 0) throw new Error("--wait must be a number of ms");
       }
     } else if (a.startsWith("--")) throw new Error(`unknown option ${a}`);
-    else opts.urls.push(a);
+    else {
+      let u;
+      try {
+        u = new URL(a);
+      } catch {
+        throw new Error(`invalid url: ${a}`);
+      }
+      if (!/^(https?|file):$/.test(u.protocol)) throw new Error(`invalid url: ${a}`);
+      opts.urls.push(a);
+    }
   }
   return opts;
 }
@@ -172,6 +181,7 @@ async function checkPage(browser, url, vp, check, wait, shotPath) {
       await page.evaluate(() => window.scrollTo(0, window.innerHeight));
       await page.waitForTimeout(100);
       scrolled = JSON.parse(await page.evaluate(check));
+      await page.evaluate(() => window.scrollTo(0, 0));
     }
     return mergePasses(top, scrolled);
   } finally {
