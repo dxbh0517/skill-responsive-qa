@@ -89,3 +89,10 @@ test("loadPlaywright resolves from the working directory", async () => {
   const pw = await run.loadPlaywright(cwd);
   assert.equal(pw.fake, true);
 });
+
+test("firstLine skips bare error prefixes", () => {
+  assert.equal(run.firstLine("browserType.launch: \n\n  Host system is missing dependencies\n more"), "Host system is missing dependencies");
+  assert.equal(run.firstLine("browserType.launch: \n\u2554\u2550\u2550\u2557\n\u2551 Host deps missing \u2551"), "Host deps missing");
+  assert.equal(run.firstLine("timeout 30000ms exceeded\nlog"), "timeout 30000ms exceeded");
+  assert.equal(run.firstLine(""), "unknown error");
+});

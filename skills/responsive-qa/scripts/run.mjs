@@ -138,6 +138,13 @@ Install it in the project (or a scratch folder you run from):
   npm i -D playwright && npx playwright install chromium   # add webkit for --webkit
 Or measure by hand: open each page in your harness browser and evaluate scripts/layout-check.js.`;
 
+// First non-empty line of an error message ("browserType.launch: " alone says nothing).
+export function firstLine(msg) {
+  const lines = String(msg).split("\n").map((l) => l.replace(/[\u2500-\u257f]/g, "").trim()).filter(Boolean);
+  const useful = lines.find((l) => /[A-Za-z]{3}/.test(l) && !/^[\w.]+:$/.test(l)) || lines[0] || "unknown error";
+  return useful.slice(0, 200);
+}
+
 // Sticky bars only stick after scrolling: take stickyGaps from the scrolled pass.
 export function mergePasses(top, scrolled) {
   if (!scrolled) return top;
@@ -203,7 +210,7 @@ export async function main(argv = process.argv.slice(2)) {
     try {
       browser = await pw[engine].launch();
     } catch (e) {
-      const msg = `${engine} could not launch (${String(e.message).split("\n")[0]}); try: npx playwright install ${engine}`;
+      const msg = `${engine} could not launch (${firstLine(e.message)}); try: npx playwright install --with-deps ${engine}`;
       console.error(msg);
       skipped.push(msg);
       continue;
@@ -216,7 +223,7 @@ export async function main(argv = process.argv.slice(2)) {
           try {
             result = await checkPage(browser, url, vp, check, opts.wait, shot);
           } catch (e) {
-            result = { error: String(e.message).split("\n")[0] };
+            result = { error: firstLine(e.message) };
           }
           const row = { url, engine, width: vp.width, height: vp.height, screenshot: result.error ? null : shot, result };
           rows.push(row);
