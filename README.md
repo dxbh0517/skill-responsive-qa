@@ -1,5 +1,7 @@
 # responsive-qa
 
+[![skills.sh](https://skills.sh/b/dxbh0517/skill-responsive-qa)](https://skills.sh/dxbh0517/skill-responsive-qa)
+
 An agent skill that proves a web UI change works on phone, tablet, and desktop, and in Safari/WebKit, before the agent calls it fixed.
 
 It measures instead of eyeballing: horizontal overflow and its culprits, content cut off by the viewport or by `overflow: hidden`, dialogs taller than the screen, sticky/fixed bars that leave a gap, and tap targets under 44 px. It takes a screenshot at every width, checks the known WebKit breaks (`backdrop-filter`, sticky, `100vh`, masks), and flags new markup that duplicates the project's own components or ignores its tokens.
